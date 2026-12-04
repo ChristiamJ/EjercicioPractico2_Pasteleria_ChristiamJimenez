@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity6">
+    <head th:replace="~{layout/plantilla :: cabecera(#{consulta.reporte.titulo})}"></head>
+    <body>
+        <header th:replace="~{layout/plantilla :: encabezado}"></header>
+        <nav th:replace="~{layout/plantilla :: barra}"></nav>
+
+        <main class="container my-4">
+            <h3 class="text-chocolate mb-4"><i class="fa-solid fa-chart-column"></i> [[#{consulta.reporte.titulo}]]</h3>
+
+            <div class="card">
+                <div class="card-body">
+                    <p th:if="${filas.isEmpty()}" class="text-center mb-0">[[#{consulta.sinResultados}]]</p>
+                    <table class="table table-striped" th:if="${!filas.isEmpty()}">
+                        <thead>
+                            <tr>
+                                <th>[[#{campo.nombre}]]</th>
+                                <th class="text-center">[[#{reporte.unidades}]]</th>
+                                <th class="text-end">[[#{reporte.monto}]]</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="r : ${filas}">
+                                <td>[[${r[0]}]]</td>
+                                <td class="text-center">[[${r[1]}]]</td>
+                                <td class="text-end" th:text="|#{moneda}${#numbers.formatDecimal(r[2],1,'COMMA',2,'POINT')}|"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="card-footer">
+                    <a th:href="@{/consultas/postres}" class="btn btn-secondary">
+                        <i class="fa-solid fa-arrow-left"></i> [[#{accion.regresar}]]
+                    </a>
+                </div>
+            </div>
+        </main>
+
+        <footer th:replace="~{layout/plantilla :: pie}"></footer>
+        <section th:replace="~{layout/plantilla :: avisos}"></section>
+    </body>
+</html>

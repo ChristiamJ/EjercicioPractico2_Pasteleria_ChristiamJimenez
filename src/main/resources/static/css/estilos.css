@@ -1,0 +1,135 @@
+:root {
+    --crema: #fff8f1;
+    --chocolate: #4e342e;
+    --chocolate-oscuro: #3b2620;
+    --rosa: #e8788f;
+    --rosa-oscuro: #c85c75;
+    --caramelo: #d9a066;
+    --menta: #8fc9b2;
+}
+
+body {
+    background-color: var(--crema);
+    color: var(--chocolate);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
+
+.barra-dulce {
+    background-color: var(--chocolate);
+}
+
+.barra-dulce .navbar-brand,
+.barra-dulce .nav-link {
+    color: #fdebd8;
+}
+
+.barra-dulce .nav-link:hover,
+.barra-dulce .nav-link:focus {
+    color: var(--caramelo);
+}
+
+.barra-dulce .navbar-toggler {
+    border-color: #fdebd8;
+}
+
+.encabezado-dulce {
+    background: linear-gradient(135deg, var(--rosa) 0%, var(--caramelo) 100%);
+    color: #fff;
+    padding: 1.2rem 0;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.encabezado-dulce h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    margin: 0;
+}
+
+.pie-dulce {
+    background-color: var(--chocolate-oscuro);
+    color: #fdebd8;
+    padding: 1rem 0;
+    margin-top: 3rem;
+}
+
+.btn-dulce {
+    background-color: var(--rosa);
+    border-color: var(--rosa);
+    color: #fff;
+}
+
+.btn-dulce:hover,
+.btn-dulce:focus {
+    background-color: var(--rosa-oscuro);
+    border-color: var(--rosa-oscuro);
+    color: #fff;
+}
+
+.btn-chocolate {
+    background-color: var(--chocolate);
+    border-color: var(--chocolate);
+    color: #fff;
+}
+
+.btn-chocolate:hover {
+    background-color: var(--chocolate-oscuro);
+    color: #fff;
+}
+
+.card {
+    border: none;
+    border-radius: 14px;
+    box-shadow: 0 2px 10px rgba(78, 52, 46, 0.12);
+}
+
+.card-header-dulce {
+    background-color: var(--rosa);
+    color: #fff;
+    border-radius: 14px 14px 0 0 !important;
+}
+
+.tarjeta-postre {
+    transition: transform 0.25s ease-in-out, box-shadow 0.25s ease-in-out;
+}
+
+.tarjeta-postre:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 18px rgba(78, 52, 46, 0.2);
+}
+
+.icono-postre {
+    font-size: 3.2rem;
+    color: var(--rosa);
+}
+
+.precio {
+    color: var(--rosa-oscuro);
+    font-weight: bold;
+}
+
+.promo-mes {
+    background-color: #fff;
+    border-left: 8px solid var(--caramelo);
+}
+
+.marco-inicio {
+    width: 100%;
+    height: 340px;
+    border: 4px solid var(--caramelo);
+    border-radius: 14px;
+    background-color: #fff;
+}
+
+.table thead {
+    background-color: var(--chocolate);
+    color: #fff;
+}
+
+.text-chocolate {
+    color: var(--chocolate);
+}

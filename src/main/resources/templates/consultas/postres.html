@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity6">
+    <head th:replace="~{layout/plantilla :: cabecera(#{consulta.titulo})}"></head>
+    <body>
+        <header th:replace="~{layout/plantilla :: encabezado}"></header>
+        <nav th:replace="~{layout/plantilla :: barra}"></nav>
+
+        <main class="container my-4">
+            <h3 class="text-chocolate mb-4"><i class="fa-solid fa-magnifying-glass"></i> [[#{consulta.titulo}]]</h3>
+
+            <div class="card mb-4">
+                <div class="card-header card-header-dulce">[[#{consulta.porCategoria.titulo}]]</div>
+                <div class="card-body">
+                    <form th:action="@{/consultas/postres}" method="get" class="row g-2 align-items-end">
+                        <div class="col-md-6">
+                            <label class="form-label">[[#{postre.categoria}]]</label>
+                            <select name="idCategoria" class="form-select" required>
+                                <option th:each="c : ${categorias}" th:value="${c.idCategoria}"
+                                        th:selected="${idCategoriaElegida != null and idCategoriaElegida == c.idCategoria}">[[${c.nombre}]]</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <button type="submit" class="btn btn-dulce"><i class="fa-solid fa-magnifying-glass"></i> [[#{consulta.buscar}]]</button>
+                        </div>
+                    </form>
+
+                    <div class="mt-3" th:if="${resultadoPorCategoria != null}">
+                        <p th:if="${resultadoPorCategoria.isEmpty()}" class="mb-0">[[#{consulta.sinResultados}]]</p>
+                        <table class="table table-striped" th:if="${!resultadoPorCategoria.isEmpty()}">
+                            <thead>
+                                <tr>
+                                    <th>[[#{campo.nombre}]]</th>
+                                    <th>[[#{campo.descripcion}]]</th>
+                                    <th class="text-end">[[#{campo.precio}]]</th>
+                                    <th class="text-center">[[#{campo.existencias}]]</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr th:each="p : ${resultadoPorCategoria}">
+                                    <td>[[${p.nombre}]]</td>
+                                    <td>[[${p.descripcion}]]</td>
+                                    <td class="text-end" th:text="|#{moneda}${#numbers.formatDecimal(p.precio,1,'COMMA',2,'POINT')}|"></td>
+                                    <td class="text-center">[[${p.existencias}]]</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mb-4">
+                <div class="card-header card-header-dulce">[[#{consulta.porRango.titulo}]]</div>
+                <div class="card-body">
+                    <form th:action="@{/consultas/postres}" method="get" class="row g-2 align-items-end">
+                        <div class="col-md-4">
+                            <label class="form-label">[[#{consulta.precioMinimo}]]</label>
+                            <input type="number" name="precioMinimo" class="form-control" min="0" step="0.01"
+                                   th:value="${precioMinimo}" required/>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">[[#{consulta.precioMaximo}]]</label>
+                            <input type="number" name="precioMaximo" class="form-control" min="0" step="0.01"
+                                   th:value="${precioMaximo}" required/>
+                        </div>
+                        <div class="col-md-3">
+                            <button type="submit" class="btn btn-dulce"><i class="fa-solid fa-magnifying-glass"></i> [[#{consulta.buscar}]]</button>
+                        </div>
+                    </form>
+
+                    <div class="mt-3" th:if="${resultadoPorRango != null}">
+                        <p th:if="${resultadoPorRango.isEmpty()}" class="mb-0">[[#{consulta.sinResultados}]]</p>
+                        <table class="table table-striped" th:if="${!resultadoPorRango.isEmpty()}">
+                            <thead>
+                                <tr>
+                                    <th>[[#{campo.nombre}]]</th>
+                                    <th>[[#{postre.categoria}]]</th>
+                                    <th class="text-end">[[#{campo.precio}]]</th>
+                                    <th class="text-center">[[#{campo.existencias}]]</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr th:each="p : ${resultadoPorRango}">
+                                    <td>[[${p.nombre}]]</td>
+                                    <td>[[${p.categoria.nombre}]]</td>
+                                    <td class="text-end" th:text="|#{moneda}${#numbers.formatDecimal(p.precio,1,'COMMA',2,'POINT')}|"></td>
+                                    <td class="text-center">[[${p.existencias}]]</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" sec:authorize="hasRole('ADMIN')">
+                <div class="card-header card-header-dulce">[[#{consulta.reporte.titulo}]]</div>
+                <div class="card-body">
+                    <p>[[#{consulta.reporte.texto}]]</p>
+                    <a th:href="@{/consultas/reporte}" class="btn btn-chocolate"><i class="fa-solid fa-chart-column"></i> [[#{consulta.reporte.ver}]]</a>
+                </div>
+            </div>
+        </main>
+
+        <footer th:replace="~{layout/plantilla :: pie}"></footer>
+        <section th:replace="~{layout/plantilla :: avisos}"></section>
+    </body>
+</html>

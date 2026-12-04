@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity6">
+    <head th:replace="~{layout/plantilla :: cabecera(#{postre.editar})}"></head>
+    <body>
+        <header th:replace="~{layout/plantilla :: encabezado}"></header>
+        <nav th:replace="~{layout/plantilla :: barra}"></nav>
+
+        <main class="container my-4">
+            <div class="row justify-content-center">
+                <div class="col-md-7">
+                    <div class="card">
+                        <div class="card-header card-header-dulce">
+                            <h5 class="mb-0"><i class="fa-solid fa-pen"></i> [[#{postre.editar}]]</h5>
+                        </div>
+                        <form th:action="@{/postres/guardar}" th:object="${postre}" method="post">
+                            <div class="card-body">
+                                <input type="hidden" th:field="*{idPostre}"/>
+                                <div class="mb-3">
+                                    <label class="form-label">[[#{postre.categoria}]]</label>
+                                    <select th:field="*{categoria.idCategoria}" class="form-select" required>
+                                        <option th:each="c : ${categorias}" th:value="${c.idCategoria}">[[${c.nombre}]]</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">[[#{campo.nombre}]]</label>
+                                    <input type="text" th:field="*{nombre}" class="form-control" maxlength="60" required/>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">[[#{campo.descripcion}]]</label>
+                                    <input type="text" th:field="*{descripcion}" class="form-control" maxlength="200"/>
+                                </div>
+                                <div class="row">
+                                    <div class="col-6 mb-3">
+                                        <label class="form-label">[[#{campo.precio}]]</label>
+                                        <input type="number" th:field="*{precio}" class="form-control" min="0.01" step="0.01" required/>
+                                    </div>
+                                    <div class="col-6 mb-3">
+                                        <label class="form-label">[[#{campo.existencias}]]</label>
+                                        <input type="number" th:field="*{existencias}" class="form-control" min="0" step="1" required/>
+                                    </div>
+                                </div>
+                                <div class="form-check">
+                                    <input type="checkbox" th:field="*{activo}" class="form-check-input"/>
+                                    <label th:for="${#ids.prev('activo')}" class="form-check-label">[[#{estado.activo}]]</label>
+                                </div>
+                            </div>
+                            <div class="card-footer d-flex justify-content-between">
+                                <a th:href="@{/postres/listado}" class="btn btn-secondary">
+                                    <i class="fa-solid fa-arrow-left"></i> [[#{accion.regresar}]]
+                                </a>
+                                <button type="submit" class="btn btn-dulce">
+                                    <i class="fa-solid fa-floppy-disk"></i> [[#{accion.guardar}]]
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer th:replace="~{layout/plantilla :: pie}"></footer>
+        <section th:replace="~{layout/plantilla :: avisos}"></section>
+    </body>
+</html>

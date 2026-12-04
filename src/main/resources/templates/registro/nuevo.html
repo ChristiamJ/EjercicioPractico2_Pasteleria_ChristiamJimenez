@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity6">
+    <head th:replace="~{layout/plantilla :: cabecera(#{registro.titulo})}"></head>
+    <body>
+        <header th:replace="~{layout/plantilla :: encabezado}"></header>
+        <nav th:replace="~{layout/plantilla :: barra}"></nav>
+
+        <main class="container my-4">
+            <div class="row justify-content-center">
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-header card-header-dulce">
+                            <h5 class="mb-0"><i class="fa-solid fa-user-plus"></i> [[#{registro.titulo}]]</h5>
+                        </div>
+                        <form th:action="@{/registro/crear}" th:object="${usuario}" method="post">
+                            <div class="card-body">
+                                <div class="mb-3">
+                                    <label class="form-label">[[#{usuario.campo.usuario}]]</label>
+                                    <input type="text" th:field="*{nombreUsuario}" class="form-control"
+                                           th:classappend="${#fields.hasErrors('nombreUsuario')} ? 'is-invalid'"/>
+                                    <div class="invalid-feedback" th:errors="*{nombreUsuario}"></div>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">[[#{login.clave}]]</label>
+                                    <input type="password" th:field="*{clave}" class="form-control"
+                                           th:classappend="${#fields.hasErrors('clave')} ? 'is-invalid'"/>
+                                    <div class="invalid-feedback" th:errors="*{clave}"></div>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">[[#{usuario.campo.nombres}]]</label>
+                                    <input type="text" th:field="*{nombres}" class="form-control"
+                                           th:classappend="${#fields.hasErrors('nombres')} ? 'is-invalid'"/>
+                                    <div class="invalid-feedback" th:errors="*{nombres}"></div>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">[[#{usuario.campo.apellido}]]</label>
+                                    <input type="text" th:field="*{apellido}" class="form-control"
+                                           th:classappend="${#fields.hasErrors('apellido')} ? 'is-invalid'"/>
+                                    <div class="invalid-feedback" th:errors="*{apellido}"></div>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">[[#{usuario.campo.correo}]]</label>
+                                    <input type="text" th:field="*{correoElectronico}" class="form-control"
+                                           th:classappend="${#fields.hasErrors('correoElectronico')} ? 'is-invalid'"/>
+                                    <div class="invalid-feedback" th:errors="*{correoElectronico}"></div>
+                                </div>
+                            </div>
+                            <div class="card-footer text-end">
+                                <button type="submit" class="btn btn-dulce">
+                                    <i class="fa-solid fa-paper-plane"></i> [[#{registro.enviar}]]
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer th:replace="~{layout/plantilla :: pie}"></footer>
+        <section th:replace="~{layout/plantilla :: avisos}"></section>
+    </body>
+</html>

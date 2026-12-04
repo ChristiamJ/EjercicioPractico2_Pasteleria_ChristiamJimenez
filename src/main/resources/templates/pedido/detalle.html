@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity6">
+    <head th:replace="~{layout/plantilla :: cabecera(#{pedido.detalle})}"></head>
+    <body>
+        <header th:replace="~{layout/plantilla :: encabezado}"></header>
+        <nav th:replace="~{layout/plantilla :: barra}"></nav>
+
+        <main class="container my-4">
+            <div class="card">
+                <div class="card-header card-header-dulce">
+                    <h5 class="mb-0"><i class="fa-solid fa-receipt"></i> [[#{pedido.detalle}]] #[[${pedido.idPedido}]]</h5>
+                </div>
+                <div class="card-body">
+                    <p class="mb-1"><strong>[[#{pedido.fecha}]]:</strong>
+                        <span th:text="${#temporals.format(pedido.fecha,'dd/MM/yyyy HH:mm')}"></span></p>
+                    <p><strong>[[#{campo.estado}]]:</strong> [[${pedido.estado}]]</p>
+
+                    <div class="table-responsive">
+                        <table class="table align-middle">
+                            <thead>
+                                <tr>
+                                    <th>[[#{carrito.postre}]]</th>
+                                    <th class="text-end">[[#{carrito.precio}]]</th>
+                                    <th class="text-center">[[#{carrito.cantidad}]]</th>
+                                    <th class="text-end">[[#{carrito.subtotal}]]</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr th:each="d : ${pedido.detalles}">
+                                    <td>[[${d.postre.nombre}]]</td>
+                                    <td class="text-end" th:text="|#{moneda}${#numbers.formatDecimal(d.precioHistorico,1,'COMMA',2,'POINT')}|"></td>
+                                    <td class="text-center">[[${d.cantidad}]]</td>
+                                    <td class="text-end" th:text="|#{moneda}${#numbers.formatDecimal(d.subtotalLinea,1,'COMMA',2,'POINT')}|"></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="row justify-content-end">
+                        <div class="col-md-4">
+                            <ul class="list-group">
+                                <li class="list-group-item d-flex justify-content-between">
+                                    <span>[[#{carrito.subtotal}]]</span>
+                                    <span th:text="|#{moneda}${#numbers.formatDecimal(pedido.subtotal,1,'COMMA',2,'POINT')}|"></span>
+                                </li>
+                                <li class="list-group-item d-flex justify-content-between">
+                                    <span>[[#{carrito.impuesto}]]</span>
+                                    <span th:text="|#{moneda}${#numbers.formatDecimal(pedido.impuesto,1,'COMMA',2,'POINT')}|"></span>
+                                </li>
+                                <li class="list-group-item d-flex justify-content-between">
+                                    <span>[[#{carrito.envio}]]</span>
+                                    <span th:text="|#{moneda}${#numbers.formatDecimal(pedido.envio,1,'COMMA',2,'POINT')}|"></span>
+                                </li>
+                                <li class="list-group-item d-flex justify-content-between fw-bold">
+                                    <span>[[#{carrito.total}]]</span>
+                                    <span th:text="|#{moneda}${#numbers.formatDecimal(pedido.total,1,'COMMA',2,'POINT')}|"></span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <a th:href="@{/pedidos/mis-pedidos}" class="btn btn-secondary">
+                        <i class="fa-solid fa-arrow-left"></i> [[#{accion.regresar}]]
+                    </a>
+                </div>
+            </div>
+        </main>
+
+        <footer th:replace="~{layout/plantilla :: pie}"></footer>
+        <section th:replace="~{layout/plantilla :: avisos}"></section>
+    </body>
+</html>

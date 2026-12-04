@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity6">
+    <head th:replace="~{layout/plantilla :: cabecera(#{carrito.titulo})}"></head>
+    <body>
+        <header th:replace="~{layout/plantilla :: encabezado}"></header>
+        <nav th:replace="~{layout/plantilla :: barra}"></nav>
+
+        <main class="container my-4">
+            <h3 class="text-chocolate mb-3"><i class="fa-solid fa-cart-shopping"></i> [[#{carrito.titulo}]]</h3>
+
+            <div class="card" th:if="${items.isEmpty()}">
+                <div class="card-body text-center">
+                    <p>[[#{carrito.vacio}]]</p>
+                    <a th:href="@{/postres/catalogo}" class="btn btn-dulce">[[#{inicio.verCatalogo}]]</a>
+                </div>
+            </div>
+
+            <div class="row" th:if="${!items.isEmpty()}">
+                <div class="col-lg-8 mb-3">
+                    <div class="card">
+                        <div class="card-body table-responsive">
+                            <table class="table align-middle">
+                                <thead>
+                                    <tr>
+                                        <th>[[#{carrito.postre}]]</th>
+                                        <th class="text-end">[[#{carrito.precio}]]</th>
+                                        <th class="text-center">[[#{carrito.cantidad}]]</th>
+                                        <th class="text-end">[[#{carrito.subtotal}]]</th>
+                                        <th></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr th:each="i : ${items}">
+                                        <td>[[${i.nombre}]]</td>
+                                        <td class="text-end" th:text="|#{moneda}${#numbers.formatDecimal(i.precioUnitario,1,'COMMA',2,'POINT')}|"></td>
+                                        <td class="text-center">
+                                            <form th:action="@{/carrito/cambiar}" method="post" class="d-flex justify-content-center gap-1">
+                                                <input type="hidden" name="idPostre" th:value="${i.idPostre}"/>
+                                                <input type="number" name="cantidad" class="form-control form-control-sm"
+                                                       style="width: 80px" min="1" th:value="${i.cantidad}"/>
+                                                <button type="submit" class="btn btn-sm btn-outline-dark" th:title="#{carrito.actualizar}">
+                                                    <i class="fa-solid fa-rotate"></i>
+                                                </button>
+                                            </form>
+                                        </td>
+                                        <td class="text-end" th:text="|#{moneda}${#numbers.formatDecimal(i.subtotalLinea,1,'COMMA',2,'POINT')}|"></td>
+                                        <td class="text-end">
+                                            <form th:action="@{/carrito/quitar}" method="post">
+                                                <input type="hidden" name="idPostre" th:value="${i.idPostre}"/>
+                                                <button type="submit" class="btn btn-sm btn-danger" th:title="#{carrito.quitarTitulo}">
+                                                    <i class="fa-solid fa-trash"></i>
+                                                </button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4">
+                    <div class="card">
+                        <div class="card-header card-header-dulce">[[#{carrito.resumen}]]</div>
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item d-flex justify-content-between">
+                                <span>[[#{carrito.subtotal}]]</span>
+                                <span th:text="|#{moneda}${#numbers.formatDecimal(subtotal,1,'COMMA',2,'POINT')}|"></span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between">
+                                <span>[[#{carrito.impuesto}]] ([[${porcentajeImpuesto}]]%)</span>
+                                <span th:text="|#{moneda}${#numbers.formatDecimal(impuesto,1,'COMMA',2,'POINT')}|"></span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between">
+                                <span>[[#{carrito.envio}]]</span>
+                                <span th:text="|#{moneda}${#numbers.formatDecimal(envio,1,'COMMA',2,'POINT')}|"></span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between fw-bold">
+                                <span>[[#{carrito.total}]]</span>
+                                <span th:text="|#{moneda}${#numbers.formatDecimal(total,1,'COMMA',2,'POINT')}|"></span>
+                            </li>
+                        </ul>
+                        <div class="card-body">
+                            <form th:action="@{/carrito/confirmar}" method="post">
+                                <button type="submit" class="btn btn-dulce w-100">
+                                    <i class="fa-solid fa-check"></i> [[#{carrito.confirmar}]]
+                                </button>
+                            </form>
+                            <a th:href="@{/postres/catalogo}" class="btn btn-outline-secondary w-100 mt-2">[[#{carrito.seguir}]]</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer th:replace="~{layout/plantilla :: pie}"></footer>
+        <section th:replace="~{layout/plantilla :: avisos}"></section>
+    </body>
+</html>

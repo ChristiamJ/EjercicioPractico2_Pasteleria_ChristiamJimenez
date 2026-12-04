@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity6">
+    <head th:replace="~{layout/plantilla :: cabecera(#{postre.titulo})}"></head>
+    <body>
+        <header th:replace="~{layout/plantilla :: encabezado}"></header>
+        <nav th:replace="~{layout/plantilla :: barra}"></nav>
+
+        <main class="container my-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h3 class="text-chocolate"><i class="fa-solid fa-cake-candles"></i> [[#{postre.titulo}]]</h3>
+                <button type="button" class="btn btn-dulce" data-bs-toggle="modal" data-bs-target="#modalAgregarPostre">
+                    <i class="fa-solid fa-plus"></i> [[#{postre.agregar}]]
+                </button>
+            </div>
+
+            <div class="card">
+                <div class="card-body table-responsive">
+                    <table class="table table-striped table-hover align-middle" th:if="${!postres.isEmpty()}">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>[[#{campo.nombre}]]</th>
+                                <th>[[#{postre.categoria}]]</th>
+                                <th class="text-end">[[#{campo.precio}]]</th>
+                                <th class="text-center">[[#{campo.existencias}]]</th>
+                                <th>[[#{campo.estado}]]</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="p : ${postres}">
+                                <td>[[${p.idPostre}]]</td>
+                                <td>[[${p.nombre}]]</td>
+                                <td>[[${p.categoria.nombre}]]</td>
+                                <td class="text-end" th:text="|#{moneda}${#numbers.formatDecimal(p.precio,1,'COMMA',2,'POINT')}|"></td>
+                                <td class="text-center">[[${p.existencias}]]</td>
+                                <td>
+                                    <span th:if="${p.activo}" class="badge bg-success">[[#{estado.activo}]]</span>
+                                    <span th:unless="${p.activo}" class="badge bg-secondary">[[#{estado.inactivo}]]</span>
+                                </td>
+                                <td class="text-end text-nowrap">
+                                    <a th:href="@{/postres/editar/{id}(id=${p.idPostre})}" class="btn btn-warning btn-sm">
+                                        <i class="fa-solid fa-pen"></i> [[#{accion.editar}]]
+                                    </a>
+                                    <button type="button" class="btn btn-danger btn-sm"
+                                            data-bs-toggle="modal" data-bs-target="#modalEliminar"
+                                            th:data-bs-id="${p.idPostre}"
+                                            th:data-bs-nombre="${p.nombre}">
+                                        <i class="fa-solid fa-trash"></i> [[#{accion.eliminar}]]
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p class="text-center mb-0" th:if="${postres.isEmpty()}">[[#{lista.vacia}]]</p>
+                </div>
+            </div>
+        </main>
+
+        <div class="modal fade" id="modalAgregarPostre" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <form th:action="@{/postres/guardar}" method="post">
+                        <div class="modal-header card-header-dulce">
+                            <h5 class="modal-title"><i class="fa-solid fa-plus"></i> [[#{postre.agregar}]]</h5>
+                            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="mb-3">
+                                <label class="form-label">[[#{postre.categoria}]]</label>
+                                <select name="categoria.idCategoria" class="form-select" required>
+                                    <option th:each="c : ${categorias}" th:value="${c.idCategoria}">[[${c.nombre}]]</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">[[#{campo.nombre}]]</label>
+                                <input type="text" name="nombre" class="form-control" maxlength="60" required/>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">[[#{campo.descripcion}]]</label>
+                                <input type="text" name="descripcion" class="form-control" maxlength="200"/>
+                            </div>
+                            <div class="row">
+                                <div class="col-6 mb-3">
+                                    <label class="form-label">[[#{campo.precio}]]</label>
+                                    <input type="number" name="precio" class="form-control" min="0.01" step="0.01" required/>
+                                </div>
+                                <div class="col-6 mb-3">
+                                    <label class="form-label">[[#{campo.existencias}]]</label>
+                                    <input type="number" name="existencias" class="form-control" min="0" step="1" required/>
+                                </div>
+                            </div>
+                            <div class="form-check">
+                                <input type="checkbox" name="activo" id="activoNuevo" class="form-check-input" checked="checked"/>
+                                <label for="activoNuevo" class="form-check-label">[[#{estado.activo}]]</label>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">[[#{accion.cancelar}]]</button>
+                            <button type="submit" class="btn btn-dulce"><i class="fa-solid fa-floppy-disk"></i> [[#{accion.guardar}]]</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div th:replace="~{layout/plantilla :: modalEliminar('/postres/eliminar', 'idPostre')}"></div>
+
+        <footer th:replace="~{layout/plantilla :: pie}"></footer>
+        <section th:replace="~{layout/plantilla :: avisos}"></section>
+    </body>
+</html>

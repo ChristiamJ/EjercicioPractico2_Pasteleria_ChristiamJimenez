@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 340" width="100%" height="100%">
+  <rect width="600" height="340" fill="#fff8f1"/>
+  <ellipse cx="300" cy="300" rx="190" ry="22" fill="#e9d5c3"/>
+  <rect x="140" y="190" width="320" height="100" rx="14" fill="#6d4c41"/>
+  <rect x="140" y="190" width="320" height="26" rx="14" fill="#f4b6c2"/>
+  <path d="M140 204 q20 28 40 0 q20 34 40 0 q20 30 40 0 q20 34 40 0 q20 30 40 0 q20 34 40 0 q20 28 40 0 q20 30 40 0 v-14 h-320 z" fill="#f4b6c2"/>
+  <rect x="190" y="120" width="220" height="74" rx="12" fill="#8d6e63"/>
+  <path d="M190 134 q18 24 36 0 q18 28 36 0 q18 26 36 0 q18 28 36 0 q18 26 36 0 q18 24 36 0 v-14 h-220 z" fill="#fde3d0"/>
+  <rect x="245" y="80" width="12" height="42" rx="3" fill="#8fc9b2"/>
+  <rect x="294" y="74" width="12" height="48" rx="3" fill="#e8788f"/>
+  <rect x="343" y="80" width="12" height="42" rx="3" fill="#d9a066"/>
+  <ellipse cx="251" cy="70" rx="7" ry="11" fill="#ffb300"/>
+  <ellipse cx="300" cy="64" rx="7" ry="11" fill="#ffb300"/>
+  <ellipse cx="349" cy="70" rx="7" ry="11" fill="#ffb300"/>
+  <circle cx="190" cy="186" r="12" fill="#d32f4f"/>
+  <circle cx="300" cy="186" r="12" fill="#d32f4f"/>
+  <circle cx="410" cy="186" r="12" fill="#d32f4f"/>
+  <text x="300" y="332" text-anchor="middle" font-family="Georgia, serif" font-size="22" fill="#4e342e">Dulce Antojo</text>
+</svg>

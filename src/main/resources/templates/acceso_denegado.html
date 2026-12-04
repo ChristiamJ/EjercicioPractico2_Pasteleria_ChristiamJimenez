@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity6">
+    <head th:replace="~{layout/plantilla :: cabecera(#{denegado.titulo})}"></head>
+    <body>
+        <header th:replace="~{layout/plantilla :: encabezado}"></header>
+        <nav th:replace="~{layout/plantilla :: barra}"></nav>
+
+        <main class="container my-5">
+            <div class="card text-center p-5">
+                <i class="fa-solid fa-ban icono-postre mb-3"></i>
+                <h2>[[#{denegado.titulo}]]</h2>
+                <p>[[#{denegado.texto}]]</p>
+                <div>
+                    <a th:href="@{/}" class="btn btn-dulce">
+                        <i class="fa-solid fa-house"></i> [[#{nav.inicio}]]
+                    </a>
+                </div>
+            </div>
+        </main>
+
+        <footer th:replace="~{layout/plantilla :: pie}"></footer>
+    </body>
+</html>
